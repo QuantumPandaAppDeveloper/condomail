@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CondoMail raccoglie le email del condominio in un'unica lista. Come si prepara il foglio Google che legge la posta: una volta sola, dal computer.">
+<meta name="theme-color" content="#2b3990">
+<title>CondoMail – Come si prepara il foglio Google</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --blu: #33429f; --ambra: #ffb547; --su-ambra: #2b1a00; --testo: #181a27; --tenue: #454859;
+    --sfondo: #f4f4fb; --scheda: #ffffff; --tinta: #dfe2ff; --su-tinta: #101c66; --riga: #c6c8d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --blu: #bbc3ff; --testo: #e4e5f3; --tenue: #c5c7da;
+      --sfondo: #0e101d; --scheda: #25283c; --tinta: #303f9b; --su-tinta: #e3e6ff; --riga: #3d4054;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--testo); background: var(--sfondo); line-height: 1.6; }
+  a { color: var(--blu); }
+  a:focus-visible { outline: 3px solid var(--ambra); outline-offset: 3px; border-radius: 6px; }
+  header { background: linear-gradient(150deg, #3b4bb3, #2b3990 45%, #151c52); color: #fff; border-radius: 0 0 36px 36px; overflow: hidden; }
+  .testata { max-width: 920px; margin: 0 auto; padding: 0 24px; display: flex; gap: 32px; align-items: flex-end; justify-content: space-between; }
+  .testata div { padding: 44px 0 48px; max-width: 500px; }
+  .marchio { font-weight: 700; font-size: 1.05rem; margin: 0 0 18px; }
+  h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.7rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+  header p { margin: 14px 0 0; font-size: 1.05rem; color: #e6e8ff; }
+  .testata svg { width: 300px; flex: none; display: block; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 20px 56px; }
+  h2 { font-size: 1.4rem; letter-spacing: -.01em; margin: 40px 0 10px; }
+  .passi { list-style: none; margin: 18px 0 0; padding: 8px 22px; background: var(--scheda); border-radius: 24px; }
+  .passi li { position: relative; padding: 16px 0 16px 54px; }
+  .passi li::before { content: attr(data-n); position: absolute; left: 0; top: 16px; width: 36px; height: 36px; border-radius: 12px; background: var(--tinta); color: var(--su-tinta); font-weight: 700; display: grid; place-items: center; }
+  .passi li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 60px; bottom: -8px; width: 2px; background: var(--riga); }
+  .passi h3 { margin: 4px 0 4px; font-size: 1.08rem; }
+  .passi p { margin: 6px 0; }
+  .nota { color: var(--tenue); font-size: .94rem; }
+  .bottone { display: inline-block; background: var(--ambra); color: var(--su-ambra); text-decoration: none; padding: 12px 22px; border-radius: 16px; font-weight: 700; margin: 6px 0; }
+  code { background: var(--tinta); color: var(--su-tinta); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+  details { background: var(--scheda); border-radius: 18px; padding: 14px 20px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  footer { margin-top: 44px; }
+  @media (max-width: 720px) { .testata { flex-direction: column; align-items: stretch; gap: 0; } .testata div { padding-bottom: 8px; } .testata svg { align-self: center; width: 260px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="testata">
+    <div>
+      <p class="marchio">CondoMail</p>
+      <h1>La posta del condominio, finalmente in ordine</h1>
+      <p>L'app mostra le email raccolte da un foglio Google. Qui trovi come prepararlo: si fa una volta sola, dal computer.</p>
+    </div>
+    <svg viewBox="0 0 300 240" role="img" aria-label="Un palazzo la sera, con alcune finestre accese e una busta">
+      <g fill="#fff" fill-opacity=".09"><rect x="6" y="104" width="84" height="150" rx="10"/><rect x="214" y="130" width="86" height="130" rx="10"/></g>
+      <rect x="112" y="16" width="72" height="40" rx="8" fill="#f1f2ff"/>
+      <rect x="86" y="32" width="124" height="230" rx="14" fill="#f1f2ff"/>
+      <g fill="#7c88d6">
+        <rect x="98" y="50" width="19" height="25" rx="4"/><rect x="152" y="50" width="19" height="25" rx="4"/><rect x="179" y="50" width="19" height="25" rx="4"/>
+        <rect x="98" y="88" width="19" height="25" rx="4"/><rect x="152" y="88" width="19" height="25" rx="4"/>
+        <rect x="125" y="126" width="19" height="25" rx="4"/><rect x="152" y="126" width="19" height="25" rx="4"/>
+        <rect x="98" y="164" width="19" height="25" rx="4"/><rect x="125" y="164" width="19" height="25" rx="4"/>
+      </g>
+      <g fill="#ffb547">
+        <rect x="125" y="50" width="19" height="25" rx="4"/><rect x="125" y="88" width="19" height="25" rx="4"/><rect x="179" y="88" width="19" height="25" rx="4"/><rect x="98" y="126" width="19" height="25" rx="4"/>
+      </g>
+      <path d="M130 262v-42a18 18 0 0 1 36 0v42z" fill="#2b3990"/>
+      <g transform="rotate(6 232 184)"><rect x="180" y="148" width="106" height="76" rx="13" fill="#151c52"/><rect x="185" y="153" width="96" height="66" rx="9" fill="#ffb547"/><path d="M199 169l34 25 34-25" fill="none" stroke="#151c52" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>
+  </div>
+</header>
+<main>
+
+<h2>Come funziona</h2>
+<p>CondoMail non legge la posta dal telefono e non chiede password. Le email le cerca uno <strong>script gratuito dentro il tuo foglio Google</strong>, ogni giorno, sui server di Google e anche a telefono spento. Prende quelle scambiate con i mittenti che indichi, per esempio l'amministratore, comprese quelle inoltrate. Salva documenti e foto sul tuo Google Drive e scrive una riga per email nel foglio. L'app mostra quello che c'è nel foglio.</p>
+<p>Vuoi solo dare un'occhiata? Nell'app tocca <strong>Prova con dati di esempio</strong>: non serve nessun foglio.</p>
+
+<h2>I cinque passi</h2>
+<ol class="passi">
+  <li data-n="1">
+    <h3>Crea il foglio</h3>
+    <p>Apri il foglio modello e scegli <em>Crea una copia</em>. La copia finisce nel tuo Google Drive, con lo script CondoMail già dentro.</p>
+    <p><a class="bottone" href="https://docs.google.com/spreadsheets/d/1SQGTIEzN5hvSP5MXjammFwpci0NHJswr4dpYVgL7DJY/copy">Copia il foglio modello</a></p>
+  </li>
+  <li data-n="2">
+    <h3>Scrivi cosa cercare</h3>
+    <p>Nella scheda <strong>Configurazione</strong> indica i <strong>mittenti da cercare</strong> (per esempio <code>amministratore@esempio.it</code>) e le <strong>caselle Gmail da leggere</strong>.</p>
+    <p class="nota">Più di una casella? Condividi il foglio con quegli account come <em>Editor</em>.</p>
+  </li>
+  <li data-n="3">
+    <h3>Attiva ogni casella</h3>
+    <p>Apri il foglio con l'account di ogni casella e scegli <strong>Condominio Mail → Attiva la lettura automatica di questa casella</strong>. Dopo circa un minuto parte la ricerca sulle email già arrivate; poi la lettura è automatica, ogni giorno.</p>
+    <p class="nota">La prima volta Google avvisa che «non ha verificato questa app»: succede con ogni script personale, perché gira nel tuo account. Scegli <em>Avanzate → Vai a CondoMail</em> e poi <em>Consenti</em>.</p>
+  </li>
+  <li data-n="4">
+    <h3>Pubblica il servizio per l'app</h3>
+    <p><em>Estensioni → Apps Script → Esegui il deployment → Nuovo deployment</em>, tipo <strong>App web</strong>. In <em>Esegui come</em> scegli <strong>Me</strong>, in <em>Chi ha accesso</em> scegli <strong>Chiunque</strong>. Premi <em>Esegui il deployment</em> e copia l'indirizzo che termina con <code>/exec</code>.</p>
+    <p class="nota">«Chiunque» serve perché l'app possa collegarsi, ma il servizio risponde solo a chi ha la chiave segreta contenuta nel QR code.</p>
+  </li>
+  <li data-n="5">
+    <h3>Collega il telefono</h3>
+    <p>Nel foglio scegli <strong>Condominio Mail → Collega l'app sul telefono</strong>. La prima volta incolla l'indirizzo <code>/exec</code>. In CondoMail tocca <strong>Scansiona il QR code</strong> e inquadra il codice.</p>
+  </li>
+</ol>
+
+<h2>Domande</h2>
+<details><summary>Quanto costa?</summary><p>Niente. Usa Gmail, Google Drive e Google Fogli nella versione gratuita, e l'app non ha pubblicità.</p></details>
+<details><summary>Chi vede le mie email?</summary><p>Tu, le persone con cui condividi il foglio e chi ha il tuo QR code. Lo sviluppatore non riceve le email: i dettagli sono nell'<a href="privacy.html">informativa sulla privacy</a>.</p></details>
+<details><summary>È cambiato l'amministratore. Cosa faccio?</summary><p>Nell'app apri <em>Impostazioni → Cosa cerca il foglio → Modifica</em>, oppure cambia l'indirizzo nella scheda Configurazione del foglio. Dalla lettura successiva si cercano le email del nuovo indirizzo, comprese quelle già arrivate.</p></details>
+<details><summary>Ho perso il telefono. Come lo scollego?</summary><p>Nel foglio apri <em>Condominio Mail → Collega l'app sul telefono</em> e tocca <em>Nuova chiave</em>. I telefoni collegati prima non possono più leggere il foglio; quelli che restano si ricollegano con il nuovo QR code.</p></details>
+<details><summary>Posso smettere quando voglio?</summary><p>Sì. Nel foglio scegli <em>Condominio Mail → Disattiva la lettura automatica di questa casella</em>. Il permesso si toglie da <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p></details>
+
+<footer class="nota">CondoMail è sviluppata da QuantumPanda · <a href="mailto:app.developer.davide@gmail.com">app.developer.davide@gmail.com</a> · <a href="privacy.html">Privacy</a></footer>
+</main>
+</body>
+</html>

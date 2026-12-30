@@ -3,20 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b3990">
 <title>CondoMail – Informativa sulla privacy</title>
 <style>
-  :root { --verde: #0e7c7b; --testo: #161d1d; --tenue: #5f6368; --sfondo: #f4fbfa; }
+  :root {
+    color-scheme: light dark;
+    --blu: #33429f; --ambra: #ffb547; --testo: #181a27; --tenue: #454859; --sfondo: #f4f4fb; --scheda: #ffffff; --riga: #c6c8d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --blu: #bbc3ff; --testo: #e4e5f3; --tenue: #c5c7da; --sfondo: #0e101d; --scheda: #25283c; --riga: #3d4054; }
+  }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--testo); background: var(--sfondo); line-height: 1.6; }
-  header { background: var(--verde); color: #fff; padding: 32px 20px; }
-  header h1 { margin: 0; font-size: 1.7rem; }
-  header p { margin: 6px 0 0; opacity: .9; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
-  h2 { color: var(--verde); font-size: 1.2rem; margin-top: 32px; }
-  a { color: var(--verde); }
-  .lingue a { margin-right: 12px; }
-  .nota { color: var(--tenue); font-size: .9rem; }
-  section + section { border-top: 1px solid #cdd; margin-top: 40px; padding-top: 8px; }
+  header { background: linear-gradient(150deg, #3b4bb3, #2b3990 45%, #151c52); color: #fff; padding: 40px 24px 36px; border-radius: 0 0 36px 36px; }
+  header > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+  h1 { margin-top: 0; margin-bottom: 0; font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.15; letter-spacing: -.02em; }
+  header p { margin-top: 8px; margin-bottom: 0; color: #e6e8ff; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 20px 56px; }
+  h2 { font-size: 1.25rem; margin: 34px 0 8px; }
+  a { color: var(--blu); overflow-wrap: anywhere; }
+  a:focus-visible { outline: 3px solid var(--ambra); outline-offset: 3px; border-radius: 6px; }
+  li { margin: 6px 0; }
+  .lingue a { margin-right: 14px; }
+  .breve { background: var(--scheda); border-radius: 24px; padding: 6px 22px 14px; margin-top: 18px; }
+  .breve h2 { margin-top: 16px; }
+  .nota { color: var(--tenue); font-size: .94rem; }
+  section + section { border-top: 1px solid var(--riga); margin-top: 44px; padding-top: 12px; }
 </style>
 </head>
 <body>
@@ -25,18 +37,21 @@
   <p>Informativa sulla privacy · Privacy policy</p>
 </header>
 <main>
-<p class="lingue"><a href="#it">Italiano</a><a href="#en">English</a> · <a href="index.html">Guida</a></p>
+<p class="lingue"><a href="#it">Italiano</a><a href="#en">English</a><a href="index.html">Guida</a></p>
 
 <section id="it" lang="it">
-<p class="nota">Ultimo aggiornamento: 27 novembre 2026</p>
+<p class="nota">Ultimo aggiornamento: 30 dicembre 2026</p>
 <p>CondoMail è un'app gratuita che mostra sul telefono le email del condominio raccolte in un <strong>foglio Google dell'utente</strong>. È pubblicata su Google Play da <strong>QuantumPanda</strong> (contatto: <a href="mailto:app.developer.davide@gmail.com">app.developer.davide@gmail.com</a>). Questa pagina spiega quali dati usa e come.</p>
 
+<div class="breve">
 <h2>In breve</h2>
 <ul>
-  <li>Lo sviluppatore <strong>non riceve né raccoglie alcun dato</strong>: CondoMail non ha server propri.</li>
-  <li>Niente account da creare, niente pubblicità, niente strumenti di analisi o tracciamento.</li>
-  <li>I dati passano solo fra il <strong>tuo</strong> foglio Google e il <strong>tuo</strong> telefono, con connessione cifrata (HTTPS).</li>
+  <li>Lo sviluppatore <strong>non riceve né le tue email né altri dati</strong>: CondoMail non ha server propri.</li>
+  <li>Niente account da creare, niente pubblicità, niente strumenti di analisi inseriti dallo sviluppatore.</li>
+  <li>Email e allegati passano solo fra il <strong>tuo</strong> foglio Google e il <strong>tuo</strong> telefono, con connessione cifrata (HTTPS).</li>
+  <li>Lo scanner del QR code è un componente di Google e può inviare a Google dati tecnici di funzionamento: vedi sotto.</li>
 </ul>
+</div>
 
 <h2>Il foglio Google e il suo script</h2>
 <p>Le email vengono lette da uno script (Google Apps Script) che si trova dentro il foglio Google dell'utente e gira nel suo account Google, con i permessi che l'utente stesso concede a Google (lettura di Gmail, Google Drive, Google Fogli, attività pianificate). Lo script salva nel foglio data, oggetto, testo, mittente e destinatari delle email dei mittenti indicati dall'utente, e salva gli allegati nel suo Google Drive. Questi dati restano nell'account Google dell'utente e sono trattati da Google secondo le sue <a href="https://policies.google.com/privacy">norme sulla privacy</a>. Il permesso si può revocare in ogni momento da <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
@@ -53,28 +68,32 @@
 <ul>
   <li><strong>Internet</strong>: per scaricare i dati dal tuo foglio Google.</li>
   <li><strong>Notifiche</strong> (facoltativo): per avvisarti delle email nuove.</li>
-  <li><strong>Lettura del QR code</strong>: avviene con lo scanner di Google Play services; l'app non ha accesso alla fotocamera e riceve solo il testo del codice.</li>
 </ul>
 
-<h2>Cancellazione dei dati</h2>
-<p>Da <em>Impostazioni → Scollega questo telefono</em> l'app cancella dal telefono collegamento, email e allegati; disinstallando l'app si cancella tutto. Il foglio Google, la cartella degli allegati e lo script restano nel tuo Google Drive finché non li elimini tu.</p>
+<h2>Lo scanner del QR code</h2>
+<p>Il QR code viene letto dallo scanner di <strong>Google Play services</strong>, non dall'app: CondoMail non ha accesso alla fotocamera e riceve solo il testo del codice. Secondo Google le immagini vengono elaborate sul telefono e non vengono conservate. Come tutti i componenti ML Kit, lo scanner può inviare a Google, in forma cifrata, dati tecnici usati per diagnostica e statistiche d'uso: modello e versione del telefono, versione dell'app, identificativi tecnici dell'installazione o del dispositivo, prestazioni, errori e uso dello zoom automatico. Lo sviluppatore di CondoMail non li riceve. I dettagli sono nella <a href="https://developers.google.com/ml-kit/android-data-disclosure">pagina di Google sui dati di ML Kit</a>. Se non vuoi usare lo scanner puoi collegare l'app con <em>Incolla il codice</em>.</p>
 
-<h2>Minori</h2>
-<p>L'app non è destinata ai minori di 13 anni.</p>
+<h2>Cancellazione dei dati</h2>
+<p>Da <em>Impostazioni → Scollega questo telefono</em> l'app cancella dal telefono collegamento, email e allegati; disinstallando l'app si cancella tutto. L'app non usa il backup di Android nel cloud; se passi a un telefono nuovo con il trasferimento diretto di Android, i dati dell'app vengono copiati sul nuovo telefono. Il foglio Google, la cartella degli allegati e lo script restano nel tuo Google Drive finché non li elimini tu.</p>
+
+<h2>A chi è destinata</h2>
+<p>L'app è destinata agli adulti.</p>
 
 <h2>Modifiche</h2>
 <p>Eventuali modifiche a questa informativa saranno pubblicate su questa pagina con la data di aggiornamento.</p>
 </section>
 
 <section id="en" lang="en">
-<p class="nota">Last updated: 27 November 2026</p>
+<p class="nota">Last updated: 30 December 2026</p>
 <p>CondoMail is a free app that shows on your phone the building (condominium) emails collected in <strong>your own Google Sheet</strong>. It is published on Google Play by <strong>QuantumPanda</strong> (contact: <a href="mailto:app.developer.davide@gmail.com">app.developer.davide@gmail.com</a>).</p>
 <ul>
-  <li>The developer <strong>does not receive or collect any data</strong>; CondoMail has no servers of its own, no ads, no analytics.</li>
+  <li>The developer <strong>does not receive your emails or any other data</strong>; CondoMail has no servers of its own, no ads, and no analytics added by the developer.</li>
   <li>Emails are read by a Google Apps Script inside your Google Sheet, running in your Google account with the permissions you grant to Google. The data stays in your Google account (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>); you can revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
   <li>The app downloads the saved emails and attachments from your sheet's web service over HTTPS and keeps them in its private storage. Settings changed in the app are written to your sheet.</li>
-  <li>Permissions: Internet; notifications (optional); QR scanning through the Google Play services code scanner (the app has no camera access).</li>
-  <li>"Disconnect this phone" in Settings, or uninstalling the app, deletes all data from the phone. Your sheet and Drive files remain until you delete them.</li>
+  <li>Permissions: Internet; notifications (optional).</li>
+  <li>The QR code is read by the Google Play services code scanner: the app has no camera access and only receives the text of the code. Like other ML Kit components, the scanner may send Google technical data over HTTPS for diagnostics and usage analytics (device and app information, installation or device identifiers, performance, errors, auto-zoom events); see <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a>. You can avoid the scanner by pasting the code instead.</li>
+  <li>"Disconnect this phone" in Settings, or uninstalling the app, deletes all data from the phone. The app does not use Android cloud backup; Android's direct device-to-device transfer copies the app data to your new phone. Your sheet and Drive files remain until you delete them.</li>
+  <li>The app is intended for adults.</li>
 </ul>
 </section>
 </main>
